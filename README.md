@@ -36,7 +36,11 @@ The original AGLEC logo and approved Dr. Kohli portrait are unchanged. The Maps 
 - Telephone click: `WlN6CNiti4wdELnd8KgC`
 - WhatsApp click: `TInxCNuti4wdELnd8KgC`
 
-These events measure contact clicks, not connected calls or confirmed appointments. Google Ads controls whether each action is primary or secondary; this release does not change those settings. Directions are not counted as contact conversions.
+The shared script also configures GA4 `G-BN28KBEX2W` (property 563532182) with explicit, generic `page_view`, `phone_click`, `whatsapp_click` and `directions_click` events. The legacy Ads conversions retain their existing destinations. GA4 events are sent only to GA4; no new Ads conversion IDs are fabricated.
+
+**Before merging/deploying:** disable Enhanced Measurement in the GA4 web stream to prevent automatic outbound URL, search, form and other collection. Verify Google signals and ads personalization are disabled, applicable consent requirements are met, and no patient or health information is transmitted. Generic page titles and origin-only locations intentionally limit page-level reporting. Use Tag Assistant and DebugView after deployment; verify the actual payloads and link only the intended Ads account. Do not create health-based audiences or remarketing.
+
+These events measure contact clicks, not connected calls or confirmed appointments. Google Ads controls whether each action is primary or secondary; this release does not change those settings. Directions are measured in GA4 only and are not counted as legacy Ads contact conversions.
 
 Measurement runs only on the two production domain variants. Preview hosts emit no Ads events. The event configuration uses a generic title and origin-level page/referrer URLs while retaining gclid/gbraid/wbraid. Do not put patient information in URLs or event fields. No enhanced conversions, patient forms or remarketing audiences are added.
 
@@ -52,4 +56,4 @@ The validation workflow runs contact-flow tests and checks links, schema, servic
 
 ### Tracking still requiring account setup
 
-Contact-click events are unchanged. There is no booking backend, confirmed-appointment event or call-duration measurement in this static site. Do not label contact clicks as patients or bookings. To measure actual outcomes, configure and verify clinic-specific call reporting/conversion actions and connect a booking or reception outcome process. Keep patient names, telephone numbers and clinical details out of analytics events and URLs. Keep existing conversion goals until a replacement has been verified.
+Legacy contact-click conversion destinations are unchanged. GA4 events must be verified before importing appropriate key events into Ads account 811-327-5686. There is no booking backend, confirmed-appointment event or call-duration measurement in this static site. Do not label contact clicks as patients or bookings. To measure actual outcomes, configure and verify clinic-specific call reporting/conversion actions and connect a booking or reception outcome process. Keep patient names, telephone numbers and clinical details out of analytics events and URLs. Keep existing conversion goals until a replacement has been verified.
